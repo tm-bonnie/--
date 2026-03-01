@@ -1070,11 +1070,21 @@ input[readonly] {
   font-weight: 500;
   margin-bottom: var(--space-m);
 }
-.profile-card h1 { font-size: var(--text-xl); font-weight: 500; margin-bottom: var(--space-xxs); }
+.profile-login-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-m);
+  flex-wrap: wrap;
+  margin-bottom: var(--space-xxs);
+}
+.profile-phone {
+  font-size: var(--text-base);
+  color: var(--color-text-muted);
+}
+.profile-login,
+.profile-card h1 { font-size: var(--text-xl); font-weight: 500; margin: 0; }
 .profile-email { color: var(--color-text-muted); font-size: var(--text-sm); margin-bottom: var(--space-l); }
 .profile-card h2 { font-size: var(--text-base); font-weight: 500; margin-bottom: var(--space-m); }
-.profile-phone-form { margin-top: var(--space-m); }
-.profile-phone-form .btn { margin-right: var(--space-xs); }
 
 /* --- Страница «О нас»: блоки текста с разделителями --- */
 .about-page {

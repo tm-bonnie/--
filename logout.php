@@ -10,7 +10,8 @@ session_start();
 
 if (isset($_GET['admin'])) {
     unset($_SESSION[ADMIN_SESSION_KEY]);
-    header('Location: admin.php');
+    unset($_SESSION['user_id'], $_SESSION['user_login']);
+    header('Location: login.php');
     exit;
 }
 

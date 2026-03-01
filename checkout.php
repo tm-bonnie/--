@@ -10,6 +10,12 @@ if (!isLoggedIn()) {
     exit;
 }
 
+// Виртуальный админ из config (user_id=0) не может оформлять заказы — в БД нет пользователя с id=0
+if (getCurrentUserId() === 0) {
+    header('Location: index.php');
+    exit;
+}
+
 $cart = $_SESSION['cart'] ?? [];
 if (!is_array($cart) || empty($cart)) {
     header('Location: index.php');

@@ -454,7 +454,14 @@ function slugify(string $s): string
 
 function isLoggedIn(): bool
 {
-    return isset($_SESSION['user_id']) && (int) $_SESSION['user_id'] > 0;
+    if (!isset($_SESSION['user_id'])) {
+        return false;
+    }
+    if ((int) $_SESSION['user_id'] > 0) {
+        return true;
+    }
+    // Виртуальный админ из config (user_id = 0); 0 — валидное значение, проверяем isset
+    return defined('ADMIN_SESSION_KEY') && isset($_SESSION[ADMIN_SESSION_KEY]);
 }
 
 function getCurrentUserId(): ?int
@@ -465,6 +472,17 @@ function getCurrentUserId(): ?int
 function getCurrentUser(): ?array
 {
     $id = getCurrentUserId();
+    // Виртуальный админ из config.php (логин/пароль из ADMIN_LOGIN / ADMIN_PASSWORD_HASH)
+    if ($id === 0 && defined('ADMIN_SESSION_KEY') && array_key_exists(ADMIN_SESSION_KEY, $_SESSION)) {
+        return [
+            'id' => 0,
+            'login' => defined('ADMIN_LOGIN') ? ADMIN_LOGIN : 'admin',
+            'email' => '',
+            'phone' => '',
+            'role' => 'admin',
+            'is_admin' => 1,
+        ];
+    }
     if (!$id) {
         return null;
     }
@@ -614,6 +632,9 @@ function getOrderItems(int $orderId): array
 
 function createOrderFromCart(int $userId, string $paymentMethod): ?int
 {
+    if ($userId <= 0) {
+        return null;
+    }
     $cart = $_SESSION['cart'] ?? [];
     if (!is_array($cart) || empty($cart)) {
         return null;

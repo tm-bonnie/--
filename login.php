@@ -20,6 +20,17 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         if ($login === '' || $password === '') {
             $errors[] = 'Введите логин и пароль.';
         } else {
+            // Вход по логину/паролю из config.php (админ без записи в БД)
+            if (defined('ADMIN_LOGIN') && defined('ADMIN_PASSWORD_HASH') && defined('ADMIN_SESSION_KEY')
+                && $login === ADMIN_LOGIN && password_verify($password, ADMIN_PASSWORD_HASH)) {
+                $_SESSION['user_id'] = 0;
+                $_SESSION['user_login'] = $login;
+                $_SESSION[ADMIN_SESSION_KEY] = 0;
+                header('Location: ' . ($_SESSION['redirect_after_login'] ?? 'admin.php'));
+                unset($_SESSION['redirect_after_login']);
+                exit;
+            }
+            // Проверка пользователя из БД
             $conn = getDbConnection();
             $stmt = $conn->prepare("SELECT id, login, password, COALESCE(role, '') AS role, COALESCE(is_admin, 0) AS is_admin FROM users WHERE login = ? LIMIT 1");
             $stmt->bind_param('s', $login);

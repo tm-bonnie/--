@@ -1,14 +1,11 @@
 <?php
 /**
- * Главная страница каталога: фильтр по категории, сортировка по цене, постраничный вывод товаров.
+ * Главная страница каталога: сортировка по цене, постраничный вывод товаров.
  * Внизу — блок карты и контактов (если $showMap = true).
  */
 require_once __DIR__ . '/db.php';
 
-$categorySlug = isset($_GET['category']) ? trim((string) $_GET['category']) : null;
-$categoryId = ($categorySlug !== null && $categorySlug !== '') ? getCategoryIdBySlug($categorySlug) : null;
-$categoriesList = getCategories();
-
+$categoryId = null;
 $sort = isset($_GET['sort']) && $_GET['sort'] === 'price_desc' ? 'price_desc' : 'price_asc';
 $page = max(1, (int) ($_GET['p'] ?? 1));
 
@@ -27,19 +24,11 @@ require_once __DIR__ . '/header.php';
 ?>
 
 <section class="catalog-page">
-    <!-- Фильтры по категории и сортировка -->
     <div class="catalog-toolbar">
-        <div class="catalog-filters">
-            <span class="filter-label">Категория</span>
-            <a href="index.php?sort=<?= $sort === 'price_desc' ? 'price_desc' : 'price_asc' ?>" class="filter-btn <?= $categorySlug === null ? 'active' : '' ?>">Все</a>
-            <?php foreach ($categoriesList as $c): ?>
-                <a href="index.php?category=<?= urlencode($c['slug']) ?>&sort=<?= urlencode($sort) ?>" class="filter-btn <?= $categorySlug === $c['slug'] ? 'active' : '' ?>"><?= htmlspecialchars($c['name']) ?></a>
-            <?php endforeach; ?>
-        </div>
         <div class="catalog-sort">
             <span class="filter-label">Сортировка</span>
-            <a href="index.php?<?= http_build_query(array_filter(['category' => $categorySlug, 'sort' => 'price_asc'])) ?>" class="filter-btn <?= $sort === 'price_asc' ? 'active' : '' ?>">По возрастанию цены</a>
-            <a href="index.php?<?= http_build_query(array_filter(['category' => $categorySlug, 'sort' => 'price_desc'])) ?>" class="filter-btn <?= $sort === 'price_desc' ? 'active' : '' ?>">По убыванию цены</a>
+            <a href="index.php?sort=price_asc" class="filter-btn <?= $sort === 'price_asc' ? 'active' : '' ?>">По возрастанию цены</a>
+            <a href="index.php?sort=price_desc" class="filter-btn <?= $sort === 'price_desc' ? 'active' : '' ?>">По убыванию цены</a>
         </div>
     </div>
 
@@ -74,11 +63,11 @@ require_once __DIR__ . '/header.php';
     <?php if ($totalPages > 1): ?>
     <nav class="pagination" aria-label="Навигация по страницам">
         <?php if ($page > 1): ?>
-            <a href="index.php?<?= http_build_query(array_filter(['category' => $categorySlug, 'sort' => $sort, 'p' => $page - 1])) ?>" class="pagination-prev">Назад</a>
+            <a href="index.php?sort=<?= urlencode($sort) ?>&p=<?= $page - 1 ?>" class="pagination-prev">Назад</a>
         <?php endif; ?>
         <span class="pagination-info">Страница <?= $page ?> из <?= $totalPages ?></span>
         <?php if ($page < $totalPages): ?>
-            <a href="index.php?<?= http_build_query(array_filter(['category' => $categorySlug, 'sort' => $sort, 'p' => $page + 1])) ?>" class="pagination-next">Вперёд</a>
+            <a href="index.php?sort=<?= urlencode($sort) ?>&p=<?= $page + 1 ?>" class="pagination-next">Вперёд</a>
         <?php endif; ?>
     </nav>
     <?php endif; ?>

@@ -7,15 +7,6 @@
             <h4>Магазин</h4>
             <ul>
                 <li><a href="index.php">Каталог</a></li>
-                <li><a href="index.php?category=kurtki">Куртки</a></li>
-                <li><a href="index.php?category=hudi">Худи</a></li>
-            </ul>
-        </div>
-        <div class="footer-col">
-            <h4>Категории</h4>
-            <ul>
-                <li><a href="index.php?category=futbolki">Футболки</a></li>
-                <li><a href="index.php?category=bryuki">Брюки</a></li>
             </ul>
         </div>
         <div class="footer-col">

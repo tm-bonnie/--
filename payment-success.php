@@ -5,10 +5,10 @@
 require_once __DIR__ . '/db.php';
 
 $orderId = isset($_GET['order_id']) ? (int) $_GET['order_id'] : 0;
-if ($orderId > 0 && isLoggedIn()) {
+$uid = getCurrentUserId();
+if ($orderId > 0 && $uid > 0 && isLoggedIn()) {
     $conn = getDbConnection();
     $stmt = $conn->prepare("UPDATE orders SET payment_status = 'paid' WHERE id = ? AND user_id = ?");
-    $uid = getCurrentUserId();
     $stmt->bind_param('ii', $orderId, $uid);
     $stmt->execute();
     $stmt->close();
