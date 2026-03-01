@@ -1,7 +1,0 @@
-User-agent: *
-Allow: /
-Disallow: /admin.php
-Disallow: /cart-actions.php
-Disallow: /cart-json.php
-
-Sitemap: /
